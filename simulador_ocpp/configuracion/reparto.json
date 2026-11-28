@@ -1,0 +1,20 @@
+{
+  "version": 4,
+  "with_soc": {
+    "energy": 0.15,
+    "user": 0.1,
+    "age": 0.05,
+    "soc": 0.7
+  },
+  "without_soc": {
+    "energy": 0.75,
+    "user": 0.15,
+    "age": 0.1,
+    "soc": 0.0
+  },
+  "energy_scale_kwh": 10.0,
+  "age_scale_s": 3600.0,
+  "user_priority_enabled": false,
+  "required_energy_first": true,
+  "required_energy_order": "fifo"
+}

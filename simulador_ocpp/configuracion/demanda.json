@@ -1,0 +1,13 @@
+{
+  "samples": 3,
+  "observation_s": 20,
+  "settle_s": 10,
+  "startup_s": 30,
+  "max_gap_s": 30,
+  "deadband_kw": 0.2,
+  "relative_deadband": 0.05,
+  "headroom_kw": 0.1,
+  "zero_kw": 0.05,
+  "probe_interval_s": 300,
+  "probe_step_kw": 0.3
+}

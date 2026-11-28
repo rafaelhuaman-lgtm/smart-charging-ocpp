@@ -1,0 +1,19 @@
+{
+  "missing_step_kw": 0.5,
+  "missing_step_s": 10.0,
+  "max_missing_s": 60.0,
+  "recovery_samples": 3,
+  "stabilization_kw": 2.0,
+  "stabilization_s": 300.0,
+  "freshness_s": 15.0,
+  "supervisor_tick_s": 0.25,
+  "analysis_timeout_s": 2.0,
+  "drop_absolute_kw": 3.0,
+  "drop_relative": 0.30,
+  "drop_confirm_samples": 3,
+  "drop_tolerance_kw": 1.0,
+  "dispatch_deadband_kw": 0.2,
+  "dispatch_total_deadband_kw": 0.5,
+  "refresh_s": 20.0,
+  "increase_stable_s": 10.0
+}

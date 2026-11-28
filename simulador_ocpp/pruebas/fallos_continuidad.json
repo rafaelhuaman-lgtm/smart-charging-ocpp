@@ -1,0 +1,6 @@
+[
+  {"first": 5, "last": 5, "kind": "base_missing"},
+  {"first": 10, "last": 13, "kind": "base_missing"},
+  {"first": 19, "last": 23, "kind": "communication_loss"},
+  {"first": 28, "last": 28, "kind": "base_stale"}
+]

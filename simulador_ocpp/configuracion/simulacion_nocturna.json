@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "conectores": {
+    "EVSE_01": {
+      "intervalo_medicion_segundos": 5,
+      "intervalo_heartbeat_segundos": 30,
+      "factor_aceleracion": 1.0,
+      "eficiencia_carga": 0.92,
+      "demo_id_tag": "SIM0001",
+      "capacidad_kwh": 60.0,
+      "soc_inicial": 55,
+      "soc_objetivo": 90,
+      "modelo_ev": {
+        "max_kw": 8,
+        "taper_start_soc": 75,
+        "taper_end_soc": 90,
+        "end_fraction": 0.1
+      },
+      "potencia_inicial_kw": 0.0,
+      "watchdog_s": 35
+    },
+    "EVSE_02": {
+      "intervalo_medicion_segundos": 5,
+      "intervalo_heartbeat_segundos": 30,
+      "factor_aceleracion": 1.0,
+      "eficiencia_carga": 0.92,
+      "demo_id_tag": "SIM0013",
+      "capacidad_kwh": 50.0,
+      "soc_inicial": 45,
+      "soc_objetivo": 90,
+      "modelo_ev": {
+        "max_kw": 11,
+        "taper_start_soc": 75,
+        "taper_end_soc": 90,
+        "end_fraction": 0.1
+      },
+      "potencia_inicial_kw": 0.0,
+      "watchdog_s": 35
+    },
+    "EVSE_03": {
+      "intervalo_medicion_segundos": 5,
+      "intervalo_heartbeat_segundos": 30,
+      "factor_aceleracion": 1.0,
+      "eficiencia_carga": 0.92,
+      "demo_id_tag": "SIM0016",
+      "capacidad_kwh": 75.0,
+      "soc_inicial": 60,
+      "soc_objetivo": 90,
+      "modelo_ev": {
+        "max_kw": 6,
+        "taper_start_soc": 75,
+        "taper_end_soc": 90,
+        "end_fraction": 0.1
+      },
+      "potencia_inicial_kw": 0.0,
+      "watchdog_s": 35
+    },
+    "EVSE_04": {
+      "intervalo_medicion_segundos": 5,
+      "intervalo_heartbeat_segundos": 30,
+      "factor_aceleracion": 1.0,
+      "eficiencia_carga": 0.92,
+      "demo_id_tag": "SIM0025",
+      "capacidad_kwh": 45.0,
+      "soc_inicial": 60,
+      "soc_objetivo": 90,
+      "modelo_ev": {
+        "max_kw": 4,
+        "taper_start_soc": 75,
+        "taper_end_soc": 90,
+        "end_fraction": 0.1
+      },
+      "potencia_inicial_kw": 0.0,
+      "watchdog_s": 35
+    }
+  }
+}

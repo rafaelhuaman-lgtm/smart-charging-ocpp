@@ -1,0 +1,7 @@
+MODO CONTINUO (17/11/2026)
+ensayo_cuatro_ac.json usa duration_s: null. Las entradas 0, 5, 10 y 15 minutos ocurren una sola vez. El controlador sigue sin sesiones hasta Ctrl+C o archivo DETENER en la carpeta del ensayo.
+El consumo reproduce un tramo completo de 24 horas desde el inicio del escenario, repitiendolo con timestamps crecientes; la referencia y el margen historico consultan el mismo tramo. No son dias medidos nuevos. El salto entre repeticiones forma parte del escenario sintetico. Las muestras ausentes conservan su calidad y no se rellenan.
+La vista conserva hasta 720 bloques de un minuto; el registro completo permanece en ciclos.ndjson. Los archivos siguen creciendo mientras este activo.
+Al detener, se solicita cero y se cierran las sesiones gestionadas de los conectores del banco, incluidas las iniciadas manualmente. Mantener simuladores encendidos hasta FINALIZADO. Una nueva transaccion del simulador puede conservar la bateria anterior; no implica un vehiculo nuevo.
+Para volver al ensayo de tres horas: duration_s: 10800.
+No ejecutar dos controladores simultaneamente. La operacion continua no suprime las paradas por fallos persistentes.

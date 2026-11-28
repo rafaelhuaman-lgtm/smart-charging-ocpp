@@ -1,0 +1,5 @@
+[
+  {"first": 7, "last": 11, "kind": "communication_loss"},
+  {"first": 16, "last": 17, "kind": "base_missing"},
+  {"first": 21, "last": 21, "kind": "surge", "kw": 15}
+]

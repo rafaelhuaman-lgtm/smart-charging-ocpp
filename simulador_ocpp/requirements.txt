@@ -1,0 +1,5 @@
+ocpp==2.1.0
+websockets==16.1
+openpyxl==3.1.5
+xlrd==2.0.2
+tzdata==2026.4

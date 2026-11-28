@@ -1,0 +1,50 @@
+ENSAYO NOCTURNO CONTINUO - SIETE SESIONES
+
+Plan: configuracion/ensayo_nocturno_continuo.json
+Vehiculos: configuracion/simulacion_nocturna.json
+No tiene limite horario (duration_s = null). No se repiten las siete entradas.
+El consumo base se reproduce en tiempo real y repite su tramo de 24 horas si se prolonga el ensayo.
+No hay desconexiones de comunicacion programadas.
+Los valores SOC son exclusivamente internos del simulador, nunca entradas del controlador.
+Capacidad de instalacion: 30 kW; recarga = presupuesto despues de consumo base y reserva.
+
+Tiempo desde el inicio / accion:
+00:00 EVSE_01 SIM0001 SOC55
+00:05 EVSE_02 SIM0013 SOC45
+00:10 EVSE_03 SIM0016 SOC60
+00:15 EVSE_04 SIM0025 SOC60
+03:00 salida EVSE_02
+03:05 EVSE_02 SIM0004 SOC55 (bateria y energia de sesion nuevas)
+04:00 salida EVSE_04
+04:05 EVSE_04 SIM0029 SOC70
+05:30 salida EVSE_02
+05:35 EVSE_02 SIM0007 SOC65
+Las cuatro sesiones finales permanecen conectadas hasta el cierre manual.
+Cumplir el objetivo interno no finaliza automaticamente la transaccion.
+
+PRIMERO: Docker Desktop operativo y SteVe iniciado desde C:\Proyectos\steve:
+docker compose up -d
+
+TERMINAL 1 (desde C:\Proyectos\steve\simulador_ocpp):
+python ejecutar.py evses --simulacion configuracion/simulacion_nocturna.json
+Esperar la conexion de los cuatro equipos.
+
+TERMINAL 2:
+python ejecutar.py ensayo-escalonado --plan configuracion/ensayo_nocturno_continuo.json --simulacion configuracion/simulacion_nocturna.json
+No iniciar si existen transacciones anteriores sin cerrar. No repetir RemoteStart manualmente.
+
+TERMINAL 3 (solo si el panel no esta abierto):
+python ejecutar.py panel
+http://127.0.0.1:8092/
+http://127.0.0.1:8092/tiempos
+http://127.0.0.1:8092/reserva
+
+CIERRE MANUAL:
+Ctrl+C una sola vez en TERMINAL 2. Mantener simuladores y SteVe funcionando.
+Esperar FINALIZADO: el programa solicita cero y cierra las sesiones.
+Despues Ctrl+C en TERMINAL 1. El panel puede seguir abierto.
+Para ejecutar por la noche, mantener el equipo alimentado y evitar la suspension de Windows.
+
+Verificacion local: 8 pruebas unitarias del plan, sustitucion en conector libre,
+orden de eventos y no bloqueo del controlador. SteVe no respondia en localhost:8180
+al preparar el escenario; falta la comprobacion OCPP de arranque con el servicio encendido.

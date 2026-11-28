@@ -1,0 +1,76 @@
+{
+  "name": "Ensayo nocturno continuo: siete sesiones normales",
+  "duration_s": null,
+  "events": [
+    [
+      0,
+      "start",
+      "EVSE_01",
+      "SIM0001",
+      55
+    ],
+    [
+      5,
+      "start",
+      "EVSE_02",
+      "SIM0013",
+      45
+    ],
+    [
+      10,
+      "start",
+      "EVSE_03",
+      "SIM0016",
+      60
+    ],
+    [
+      15,
+      "start",
+      "EVSE_04",
+      "SIM0025",
+      60
+    ],
+    [
+      180,
+      "stop",
+      "EVSE_02"
+    ],
+    [
+      185,
+      "start",
+      "EVSE_02",
+      "SIM0004",
+      55
+    ],
+    [
+      240,
+      "stop",
+      "EVSE_04"
+    ],
+    [
+      245,
+      "start",
+      "EVSE_04",
+      "SIM0029",
+      70
+    ],
+    [
+      330,
+      "stop",
+      "EVSE_02"
+    ],
+    [
+      335,
+      "start",
+      "EVSE_02",
+      "SIM0007",
+      65
+    ]
+  ],
+  "capacities": [
+    [
+      0,
+      30
+    ]
+  ]
+}

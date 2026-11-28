@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "conectores": {
+    "EVSE_01": {
+      "intervalo_medicion_segundos": 5,
+      "intervalo_heartbeat_segundos": 30,
+      "factor_aceleracion": 1.0,
+      "eficiencia_carga": 0.92,
+      "demo_id_tag": "SIM0001",
+      "capacidad_kwh": 60.0,
+      "soc_inicial": 20.0,
+      "soc_objetivo": 90.0,
+      "modelo_ev": {
+        "max_kw": 7.0,
+        "taper_start_soc": 80,
+        "taper_end_soc": 100,
+        "end_fraction": 0.1
+      },
+      "potencia_inicial_kw": 0.0,
+      "watchdog_s": 35
+    },
+    "EVSE_01/C2": {
+      "intervalo_medicion_segundos": 5,
+      "intervalo_heartbeat_segundos": 30,
+      "factor_aceleracion": 1.0,
+      "eficiencia_carga": 0.92,
+      "demo_id_tag": "SIM0002",
+      "capacidad_kwh": 50.0,
+      "soc_inicial": 65.0,
+      "soc_objetivo": 90.0,
+      "modelo_ev": {
+        "max_kw": 3.6,
+        "taper_start_soc": 80,
+        "taper_end_soc": 100,
+        "end_fraction": 0.1
+      },
+      "potencia_inicial_kw": 0.0,
+      "watchdog_s": 35
+    },
+    "EVSE_02": {
+      "intervalo_medicion_segundos": 5,
+      "intervalo_heartbeat_segundos": 30,
+      "factor_aceleracion": 1.0,
+      "eficiencia_carga": 0.92,
+      "demo_id_tag": "SIM0016",
+      "capacidad_kwh": 75.0,
+      "soc_inicial": 15.0,
+      "soc_objetivo": 85.0,
+      "modelo_ev": {
+        "max_kw": 7.0,
+        "taper_start_soc": 80,
+        "taper_end_soc": 100,
+        "end_fraction": 0.1
+      },
+      "potencia_inicial_kw": 0.0,
+      "watchdog_s": 35
+    },
+    "EVSE_02/C2": {
+      "intervalo_medicion_segundos": 5,
+      "intervalo_heartbeat_segundos": 30,
+      "factor_aceleracion": 1.0,
+      "eficiencia_carga": 0.92,
+      "demo_id_tag": "SIM0017",
+      "capacidad_kwh": 45.0,
+      "soc_inicial": 50.0,
+      "soc_objetivo": 90.0,
+      "modelo_ev": {
+        "max_kw": 3.6,
+        "taper_start_soc": 80,
+        "taper_end_soc": 100,
+        "end_fraction": 0.1
+      },
+      "potencia_inicial_kw": 0.0,
+      "watchdog_s": 35
+    }
+  }
+}

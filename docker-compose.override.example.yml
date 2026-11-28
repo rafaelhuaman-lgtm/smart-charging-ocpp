@@ -1,0 +1,7 @@
+# Copy to docker-compose.override.yml for the existing local development setup.
+# This example is NOT a complete Raspberry deployment of the Python controller.
+services:
+  app:
+    command: ["sh", "/code/scripts/start-steve-isolated.sh"]
+    env_file:
+      - ./.secrets/steve.env

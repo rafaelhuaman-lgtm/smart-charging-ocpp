@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "equipos": [
+    {
+      "id": "EVSE_01",
+      "potencia_max_kw": 7.0,
+      "max_conectores_activos": 1,
+      "conectores": [
+        {
+          "tipo_carga": "AC",
+          "reporta_soc": false,
+          "potencia_min_kw": 1.0,
+          "potencia_max_kw": 7.0,
+          "acceso": {
+            "tipo": "privado",
+            "propietario": "SIM0001"
+          },
+          "connector_id": 1
+        }
+      ]
+    },
+    {
+      "id": "EVSE_02",
+      "potencia_max_kw": 11.0,
+      "max_conectores_activos": 1,
+      "conectores": [
+        {
+          "tipo_carga": "AC",
+          "reporta_soc": false,
+          "potencia_min_kw": 1.0,
+          "potencia_max_kw": 11.0,
+          "acceso": {
+            "tipo": "compartido",
+            "residentes": [
+              "SIM0001",
+              "SIM0002",
+              "SIM0003",
+              "SIM0004",
+              "SIM0005",
+              "SIM0006",
+              "SIM0007",
+              "SIM0008",
+              "SIM0009",
+              "SIM0010",
+              "SIM0011",
+              "SIM0012",
+              "SIM0013",
+              "SIM0014",
+              "SIM0015"
+            ]
+          },
+          "connector_id": 1
+        }
+      ]
+    },
+    {
+      "id": "EVSE_03",
+      "potencia_max_kw": 7.0,
+      "max_conectores_activos": 1,
+      "conectores": [
+        {
+          "tipo_carga": "AC",
+          "reporta_soc": false,
+          "potencia_min_kw": 1.0,
+          "potencia_max_kw": 7.0,
+          "acceso": {
+            "tipo": "privado",
+            "propietario": "SIM0016"
+          },
+          "connector_id": 1
+        }
+      ]
+    },
+    {
+      "id": "EVSE_04",
+      "potencia_max_kw": 3.6,
+      "max_conectores_activos": 1,
+      "conectores": [
+        {
+          "tipo_carga": "AC",
+          "reporta_soc": false,
+          "potencia_min_kw": 1.0,
+          "potencia_max_kw": 3.6,
+          "acceso": {
+            "tipo": "compartido",
+            "residentes": [
+              "SIM0016",
+              "SIM0017",
+              "SIM0018",
+              "SIM0019",
+              "SIM0020",
+              "SIM0021",
+              "SIM0022",
+              "SIM0023",
+              "SIM0024",
+              "SIM0025",
+              "SIM0026",
+              "SIM0027",
+              "SIM0028",
+              "SIM0029",
+              "SIM0030"
+            ]
+          },
+          "connector_id": 1
+        }
+      ]
+    }
+  ]
+}

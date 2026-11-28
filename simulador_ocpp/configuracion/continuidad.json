@@ -1,0 +1,4 @@
+{
+  "max_missing_s": 20,
+  "minimum_growth_kw_per_s": 0.05
+}

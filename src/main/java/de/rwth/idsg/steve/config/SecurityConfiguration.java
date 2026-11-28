@@ -88,7 +88,18 @@ public class SecurityConfiguration {
             .csrf(k -> k.disable())
             .sessionManagement(k -> k.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .addFilter(new BasicAuthenticationFilter(apiAuthenticationManager, apiAuthenticationManager))
-            .authorizeHttpRequests(k -> k.anyRequest().authenticated())
+            .exceptionHandling(h -> h.authenticationEntryPoint(apiAuthenticationManager)
+                .accessDeniedHandler((request, response, exception) -> {
+                    response.setStatus(403);
+                    response.setContentType("application/json");
+                    response.getWriter().write("{\"status\":403,\"error\":\"Forbidden\"}");
+                }))
+            .authorizeHttpRequests(k -> k
+                .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/v1/transactions", "/api/v1/transactions/*",
+                                 "/api/v1/smart-charging/capabilities").hasAnyAuthority("ADMIN", "SMC_CONTROL")
+                .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/v1/smart-charging/limits")
+                    .hasAnyAuthority("ADMIN", "SMC_CONTROL")
+                .anyRequest().hasAuthority("ADMIN"))
             .build();
     }
 }

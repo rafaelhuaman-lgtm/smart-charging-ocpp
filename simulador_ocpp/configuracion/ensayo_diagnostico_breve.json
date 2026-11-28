@@ -1,0 +1,32 @@
+{
+  "name": "Verificacion breve de instrumentacion OCPP",
+  "duration_s": 180,
+  "events": [
+    [
+      0.0,
+      "start",
+      "EVSE_01"
+    ],
+    [
+      0.16666666666666666,
+      "start",
+      "EVSE_02"
+    ],
+    [
+      0.3333333333333333,
+      "start",
+      "EVSE_03"
+    ],
+    [
+      0.5,
+      "start",
+      "EVSE_04"
+    ]
+  ],
+  "capacities": [
+    [
+      0,
+      30
+    ]
+  ]
+}

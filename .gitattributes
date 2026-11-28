@@ -1,0 +1,3 @@
+# Linux entrypoints must keep Unix line endings when cloned on the Raspberry.
+/mvnw text eol=lf
+*.sh text eol=lf

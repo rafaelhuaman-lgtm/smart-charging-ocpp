@@ -1,0 +1,32 @@
+{
+  "name": "Cuatro AC: entradas cada cinco minutos",
+  "duration_s": null,
+  "events": [
+    [
+      0,
+      "start",
+      "EVSE_01"
+    ],
+    [
+      5,
+      "start",
+      "EVSE_02"
+    ],
+    [
+      10,
+      "start",
+      "EVSE_03"
+    ],
+    [
+      15,
+      "start",
+      "EVSE_04"
+    ]
+  ],
+  "capacities": [
+    [
+      0,
+      30
+    ]
+  ]
+}

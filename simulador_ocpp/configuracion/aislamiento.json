@@ -1,0 +1,4 @@
+{
+  "retry_s": 60,
+  "recovery_samples": 3
+}

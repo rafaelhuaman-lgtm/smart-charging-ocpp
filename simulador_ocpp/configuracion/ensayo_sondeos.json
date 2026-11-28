@@ -1,0 +1,32 @@
+{
+  "name": "Sondeos serializados y recuperacion AC sin SOC",
+  "duration_s": 1080,
+  "capacities": [
+    [
+      0,
+      60
+    ]
+  ],
+  "events": [
+    [
+      0,
+      "start",
+      "EVSE_01"
+    ],
+    [
+      0.16666666666666666,
+      "start",
+      "EVSE_02"
+    ],
+    [
+      0.3333333333333333,
+      "start",
+      "EVSE_03"
+    ],
+    [
+      0.5,
+      "start",
+      "EVSE_04"
+    ]
+  ]
+}
