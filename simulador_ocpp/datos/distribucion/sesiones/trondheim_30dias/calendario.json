@@ -1,0 +1,180 @@
+{
+  "simulation_start": "2021-11-01T04:00:00+00:00",
+  "simulation_stop_exclusive": "2021-12-01T04:00:00+00:00",
+  "interval_s": 10,
+  "timezone": "America/New_York",
+  "source_start": "2019-10-31T23:00:00+00:00",
+  "source_stop_exclusive": "2019-11-30T23:00:00+00:00",
+  "requests": 267,
+  "expected_admitted": 205,
+  "reasons": {
+    "admitida": 205,
+    "ocupado_sin_cola": 62
+  },
+  "source_sha256": "26b11ef261291a561e1fdd3914f23aeb7281a22af1955e3b034e93ce87a16d05",
+  "mapping_sha256": "e056a602ce62937fb562a96e7aa1ab0bf697fd9c9f16a30112d727af9e75bf0f",
+  "users_sha256": "32c8fe4aaedb357b833ef5147e7bf052c800936b2b222c366e209603ac284f66",
+  "infrastructure": [
+    {
+      "tipo_carga": "AC",
+      "reporta_soc": false,
+      "potencia_min_kw": 1.4,
+      "potencia_max_kw": 7.0,
+      "acceso": {
+        "tipo": "privado",
+        "propietario": "SIM0001"
+      },
+      "connector_id": 1,
+      "id": "EVSE_01",
+      "equipment_id": "EVSE_01",
+      "equipment_max_kw": 7.0,
+      "max_active_connectors": 1,
+      "intervalo_medicion_segundos": 5,
+      "intervalo_heartbeat_segundos": 30,
+      "factor_aceleracion": 1.0,
+      "eficiencia_carga": 0.92,
+      "demo_id_tag": "SIM0001",
+      "capacidad_kwh": 60.0,
+      "soc_inicial": 20.0,
+      "soc_objetivo": 90.0,
+      "modelo_ev": {
+        "max_kw": 7.0,
+        "taper_start_soc": 80,
+        "taper_end_soc": 100,
+        "end_fraction": 0.1
+      },
+      "potencia_inicial_kw": 0.0,
+      "watchdog_s": 35
+    },
+    {
+      "tipo_carga": "AC",
+      "reporta_soc": false,
+      "potencia_min_kw": 1.4,
+      "potencia_max_kw": 11.0,
+      "acceso": {
+        "tipo": "compartido",
+        "residentes": [
+          "SIM0001",
+          "SIM0002",
+          "SIM0003",
+          "SIM0004",
+          "SIM0005",
+          "SIM0006",
+          "SIM0007",
+          "SIM0008",
+          "SIM0009",
+          "SIM0010",
+          "SIM0011",
+          "SIM0012",
+          "SIM0013",
+          "SIM0014",
+          "SIM0015"
+        ]
+      },
+      "connector_id": 1,
+      "id": "EVSE_02",
+      "equipment_id": "EVSE_02",
+      "equipment_max_kw": 11.0,
+      "max_active_connectors": 1,
+      "intervalo_medicion_segundos": 5,
+      "intervalo_heartbeat_segundos": 30,
+      "factor_aceleracion": 1.0,
+      "eficiencia_carga": 0.92,
+      "demo_id_tag": "SIM0002",
+      "capacidad_kwh": 50.0,
+      "soc_inicial": 65.0,
+      "soc_objetivo": 90.0,
+      "modelo_ev": {
+        "max_kw": 3.6,
+        "taper_start_soc": 80,
+        "taper_end_soc": 100,
+        "end_fraction": 0.1
+      },
+      "potencia_inicial_kw": 0.0,
+      "watchdog_s": 35
+    },
+    {
+      "tipo_carga": "DC",
+      "reporta_soc": true,
+      "potencia_min_kw": 2.0,
+      "potencia_max_kw": 7.0,
+      "acceso": {
+        "tipo": "privado",
+        "propietario": "SIM0016"
+      },
+      "connector_id": 1,
+      "id": "EVSE_03",
+      "equipment_id": "EVSE_03",
+      "equipment_max_kw": 7.0,
+      "max_active_connectors": 1,
+      "intervalo_medicion_segundos": 5,
+      "intervalo_heartbeat_segundos": 30,
+      "factor_aceleracion": 1.0,
+      "eficiencia_carga": 0.92,
+      "demo_id_tag": "SIM0016",
+      "capacidad_kwh": 75.0,
+      "soc_inicial": 15.0,
+      "soc_objetivo": 85.0,
+      "modelo_ev": {
+        "max_kw": 7.0,
+        "taper_start_soc": 80,
+        "taper_end_soc": 100,
+        "end_fraction": 0.1
+      },
+      "potencia_inicial_kw": 0.0,
+      "watchdog_s": 35
+    },
+    {
+      "tipo_carga": "AC",
+      "reporta_soc": false,
+      "potencia_min_kw": 1.4,
+      "potencia_max_kw": 3.6,
+      "acceso": {
+        "tipo": "compartido",
+        "residentes": [
+          "SIM0016",
+          "SIM0017",
+          "SIM0018",
+          "SIM0019",
+          "SIM0020",
+          "SIM0021",
+          "SIM0022",
+          "SIM0023",
+          "SIM0024",
+          "SIM0025",
+          "SIM0026",
+          "SIM0027",
+          "SIM0028",
+          "SIM0029",
+          "SIM0030"
+        ]
+      },
+      "connector_id": 1,
+      "id": "EVSE_04",
+      "equipment_id": "EVSE_04",
+      "equipment_max_kw": 3.6,
+      "max_active_connectors": 1,
+      "intervalo_medicion_segundos": 5,
+      "intervalo_heartbeat_segundos": 30,
+      "factor_aceleracion": 1.0,
+      "eficiencia_carga": 0.92,
+      "demo_id_tag": "SIM0017",
+      "capacidad_kwh": 45.0,
+      "soc_inicial": 50.0,
+      "soc_objetivo": 90.0,
+      "modelo_ev": {
+        "max_kw": 3.6,
+        "taper_start_soc": 80,
+        "taper_end_soc": 100,
+        "end_fraction": 0.1
+      },
+      "potencia_inicial_kw": 0.0,
+      "watchdog_s": 35
+    }
+  ],
+  "calendar_sha256": "42be49f1fab05eef57891d946c47c3c362bb014186c700f49ab27b0083fb51cc",
+  "format_version": 2,
+  "meaning": "Conexiones admitidas y puntos fijados; no solicitudes rechazadas. Horas UTC.",
+  "infrastructure_role": "Configuracion historica usada al generar el calendario. El reproductor NO la carga: utiliza configuracion/infraestructura.json y la simulacion seleccionada.",
+  "runtime_note": "Hay parametros antiguos (EVSE_03 DC y minimos distintos). Se conservan como procedencia, no como configuracion del ensayo actual."
+}

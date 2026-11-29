@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "mode": "snapshot",
+  "folder": "actual",
+  "source_name": "carga_base_10s.csv",
+  "source_sha256": "dc96da7888900686ceaf0a6d59ff724324218debf2f4ac61970e79b09dfa9b4f",
+  "files": {
+    "referencia.csv": "0cd018549857cb615203c98e7305c0896ab5cdbb38d0717b8cbe39b675192511",
+    "consumo_simulado.csv": "b1413f48cbeac2d8031192c23e726e736a9f4dfe68ed7472e67272ef8f4fcd78",
+    "perfil_40s.json": "82f46302889590ee1f883dc9db6ff68162a5ec54a4749f5f7f52fb549dd33390",
+    "parametros_generacion.json": "d6b7572279f5f494f815a64192c2fc473beaf0ff2695f8496d49a10de68dfb70",
+    "escenario.json": "dd1d58a04f580eadd0ea2f2fe6b5485212e82e42a1873c18258b79721ca01627",
+    "importacion.json": "d6da819f17cac72163ad36fb070f2f513bcedb6cdc6395c302a075e1d691dd88"
+  }
+}

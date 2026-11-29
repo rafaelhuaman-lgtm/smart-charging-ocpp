@@ -1,0 +1,21 @@
+CALENDARIO MENSUAL DE CONEXIONES
+
+Columnas: id_tag;usuario;entrada;salida;evse;conector.
+Entrada y salida incluyen fecha completa y zona UTC (+00:00), igual que el panel.
+La estancia se calcula por diferencia; no se duplica en otra columna.
+La energia requerida se consulta en configuracion/usuarios.csv mediante el idTag.
+No hay datos de bateria ni energia historica en este archivo.
+Cada fila representa una conexion efectiva con un punto fijado.
+Se conservaron 205 conexiones de las 267 solicitudes originales adaptadas.
+Las 62 solicitudes sin punto libre no son conexiones; el recuento esta en calendario.json.
+El lector comprueba permisos, puntos, fechas y ausencia de superposiciones por usuario o conector.
+Si cambia la infraestructura debe regenerarse el calendario o adaptar explicitamente sus puntos.
+La procedencia de Trondheim y las huellas de los archivos quedan separadas en calendario.json.
+
+Ejecutar desde simulador_ocpp:
+python ejecutar.py validar-mes --calendar datos/sesiones/trondheim_30dias/calendario_mensual.csv
+El calendario activa demanda simulada durante la estancia, sin modelar bateria ni enlace EV-EVSE.
+El banco aun necesita producir consumo y contadores ficticios para probar el controlador.
+Los limites de aceptacion del banco se mantienen en su configuracion, no en el calendario.
+Solo el reproductor conoce las futuras salidas. El controlador recibe las sesiones presentes.
+La energia entregada y las asignaciones son resultados del ensayo y se muestran en el panel.

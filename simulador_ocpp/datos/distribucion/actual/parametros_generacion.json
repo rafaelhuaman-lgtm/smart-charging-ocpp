@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "simulation_start": "2021-01-01T05:00:00+00:00",
+  "scale": 1.05,
+  "relative_std": 0.08,
+  "correlation_s": 600,
+  "relative_bound": 0.25,
+  "delay_s": 120,
+  "daily_event_probability": 0.3,
+  "event_min_kw": 2,
+  "event_max_kw": 8,
+  "event_min_duration_s": 300,
+  "event_max_duration_s": 1200,
+  "event_ramp_s": 30
+}

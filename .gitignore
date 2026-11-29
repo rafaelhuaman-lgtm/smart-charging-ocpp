@@ -13,6 +13,7 @@
 *.local.csv
 *.local.yml
 *.local.yaml
+*.local/
 /docker-compose.override.yml
 
 # Generated files and local research evidence. Keep these on the original PC.

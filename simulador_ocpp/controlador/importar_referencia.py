@@ -201,6 +201,17 @@ def refresh_active():
     selected=INPUTS/'fuente_activa.json'
     if not selected.exists(): raise ValueError('Primero importa una referencia: python ejecutar.py importar --archivo RUTA')
     config=json.loads(selected.read_text(encoding='utf-8'))
+    if config.get('mode') == 'snapshot':
+        # A portable frozen dataset has no dependency on the original OneDrive file.
+        from restaurar_datos import inside
+        if config.get('version') != 1 or not config.get('files'):
+            raise ValueError('Referencia portable incompleta')
+        current = inside(INPUTS, config['folder'])
+        for name, expected in config['files'].items():
+            path = inside(current, name)
+            if not path.is_file() or digest(path) != expected:
+                raise ValueError('Entrada portable ausente o alterada: ' + name)
+        return current
     return prepare(config['path'],config['options'],config['parameters'])
 
 

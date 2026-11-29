@@ -4,6 +4,7 @@ import runpy
 import sys
 ROOT=Path(__file__).resolve().parent
 COMMANDS={
+ 'restaurar-datos': ('controlador/restaurar_datos.py','Restaurar o verificar las entradas incluidas en GitHub'),
  'cambiar-vehiculo': ('pruebas/cambiar_vehiculo.py','Cerrar solo un conector y preparar otro usuario con bateria nueva'),
  'capacidad-fija': ('controlador/control_capacidad_fija.py','Repartir kW exclusivos EV, sin medidor base ni reserva'),
  'validar-criterios-reserva': ('pruebas/validar_criterios_reserva.py','Escenario explicativo de los tres candidatos de reserva'),

@@ -1,0 +1,50 @@
+[
+  {
+    "source_session": "787",
+    "reason": "Duracion/energia invalida"
+  },
+  {
+    "source_session": "1623",
+    "reason": "Duracion/energia invalida"
+  },
+  {
+    "source_session": "5092",
+    "reason": "time data 'NA' does not match format '%d.%m.%Y %H:%M'"
+  },
+  {
+    "source_session": "5144",
+    "reason": "time data 'NA' does not match format '%d.%m.%Y %H:%M'"
+  },
+  {
+    "source_session": "5200",
+    "reason": "time data 'NA' does not match format '%d.%m.%Y %H:%M'"
+  },
+  {
+    "source_session": "5303",
+    "reason": "time data 'NA' does not match format '%d.%m.%Y %H:%M'"
+  },
+  {
+    "source_session": "5339",
+    "reason": "time data 'NA' does not match format '%d.%m.%Y %H:%M'"
+  },
+  {
+    "source_session": "5340",
+    "reason": "time data 'NA' does not match format '%d.%m.%Y %H:%M'"
+  },
+  {
+    "source_session": "5342",
+    "reason": "time data 'NA' does not match format '%d.%m.%Y %H:%M'"
+  },
+  {
+    "source_session": "5343",
+    "reason": "time data 'NA' does not match format '%d.%m.%Y %H:%M'"
+  },
+  {
+    "source_session": "5344",
+    "reason": "time data 'NA' does not match format '%d.%m.%Y %H:%M'"
+  },
+  {
+    "source_session": "5852",
+    "reason": "time data 'NA' does not match format '%d.%m.%Y %H:%M'"
+  }
+]

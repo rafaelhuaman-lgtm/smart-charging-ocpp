@@ -21,13 +21,28 @@ prueba concreta rompería dependencias. Se separa su ejecución, no se borra su 
 ## Qué permanece solo en el computador original
 
 Git y el contexto de construcción Docker excluyen los registros, resultados de
-integración, históricos importados y generados, calendarios derivados, documentos
-de trabajo, respaldos, cachés y credenciales locales. Los archivos siguen en disco;
-un clon nuevo no contendrá esos datos ni los resultados anteriores del panel.
+integración, documentos de trabajo, respaldos, cachés y credenciales locales.
+Los CSV de trabajo descomprimidos también se excluyen, pero sus copias portables,
+el perfil histórico y el calendario mensual están ahora en `datos/distribucion/`.
+Un clon contiene las entradas necesarias; no contiene resultados anteriores del panel.
 
-Los ensayos con reserva y los análisis mensuales necesitan restaurar/importar sus
-entradas antes de ejecutarse. El modo de capacidad fija no necesita el histórico de
-consumo del edificio. La limpieza no cambia las decisiones del controlador.
+Después de clonar, desde `simulador_ocpp/`, ejecutar:
+
+```text
+python ejecutar.py restaurar-datos
+python ejecutar.py restaurar-datos --verificar
+```
+
+Se restauran 11 archivos (unos 448 MiB) desde un paquete de unos 63 MiB, sin acceso
+a OneDrive ni descargas adicionales. Las huellas SHA-256 comprueban todos los datos.
+No se sobrescriben entradas locales diferentes. En el computador original, donde
+la fuente activa sigue apuntando a OneDrive, usar una carpeta nueva con `--destino`
+si solo se desea verificar el paquete; no es necesario reemplazar sus entradas.
+El modo de capacidad fija no necesita estos históricos.
+
+La explicación de cada archivo y los comandos de ensayo están en
+[datos/README.md](datos/README.md). La transición a hardware se describe en
+[VALIDACION_FISICA.md](VALIDACION_FISICA.md).
 
 Las exportaciones de código a `.txt` se retiraron de las carpetas activas y se
 archivaron en `respaldos/copias_texto_*.zip`, con manifiesto y huellas SHA-256.

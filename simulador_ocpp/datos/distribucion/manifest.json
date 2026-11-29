@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "description": "Entradas congeladas para simulacion de Smart Charging; no contiene resultados ni credenciales.",
+  "files": [
+    {
+      "target": "actual/referencia.csv",
+      "stored": "actual/referencia.csv.gz",
+      "compression": "gzip",
+      "sha256": "0cd018549857cb615203c98e7305c0896ab5cdbb38d0717b8cbe39b675192511",
+      "bytes": 203832510,
+      "stored_sha256": "1908e5decf18b204224fcfc1e6a908fcf6b67d45cb4da1475c806dff71463160",
+      "stored_bytes": 18809980
+    },
+    {
+      "target": "actual/consumo_simulado.csv",
+      "stored": "actual/consumo_simulado.csv.gz",
+      "compression": "gzip",
+      "sha256": "b1413f48cbeac2d8031192c23e726e736a9f4dfe68ed7472e67272ef8f4fcd78",
+      "bytes": 265332310,
+      "stored_sha256": "ac60e24d681899cd2189dd3da2e726a6077ee119d1abd99881417fcc6c877c6d",
+      "stored_bytes": 46423466
+    },
+    {
+      "target": "actual/perfil_40s.json",
+      "stored": "actual/perfil_40s.json",
+      "compression": "none",
+      "sha256": "82f46302889590ee1f883dc9db6ff68162a5ec54a4749f5f7f52fb549dd33390",
+      "bytes": 828955,
+      "stored_sha256": "82f46302889590ee1f883dc9db6ff68162a5ec54a4749f5f7f52fb549dd33390",
+      "stored_bytes": 828955
+    },
+    {
+      "target": "actual/parametros_generacion.json",
+      "stored": "actual/parametros_generacion.json",
+      "compression": "none",
+      "sha256": "d6b7572279f5f494f815a64192c2fc473beaf0ff2695f8496d49a10de68dfb70",
+      "bytes": 351,
+      "stored_sha256": "d6b7572279f5f494f815a64192c2fc473beaf0ff2695f8496d49a10de68dfb70",
+      "stored_bytes": 351
+    },
+    {
+      "target": "actual/escenario.json",
+      "stored": "actual/escenario.json",
+      "compression": "none",
+      "sha256": "dd1d58a04f580eadd0ea2f2fe6b5485212e82e42a1873c18258b79721ca01627",
+      "bytes": 2034,
+      "stored_sha256": "dd1d58a04f580eadd0ea2f2fe6b5485212e82e42a1873c18258b79721ca01627",
+      "stored_bytes": 2034
+    },
+    {
+      "target": "actual/importacion.json",
+      "stored": "actual/importacion.json",
+      "compression": "none",
+      "sha256": "d6da819f17cac72163ad36fb070f2f513bcedb6cdc6395c302a075e1d691dd88",
+      "bytes": 1124,
+      "stored_sha256": "d6da819f17cac72163ad36fb070f2f513bcedb6cdc6395c302a075e1d691dd88",
+      "stored_bytes": 1124
+    },
+    {
+      "target": "sesiones/trondheim_30dias/calendario_mensual.csv",
+      "stored": "sesiones/trondheim_30dias/calendario_mensual.csv",
+      "compression": "none",
+      "sha256": "42be49f1fab05eef57891d946c47c3c362bb014186c700f49ab27b0083fb51cc",
+      "bytes": 19113,
+      "stored_sha256": "42be49f1fab05eef57891d946c47c3c362bb014186c700f49ab27b0083fb51cc",
+      "stored_bytes": 19113
+    },
+    {
+      "target": "sesiones/trondheim_30dias/exclusiones_fuente.json",
+      "stored": "sesiones/trondheim_30dias/exclusiones_fuente.json",
+      "compression": "none",
+      "sha256": "f3305bded0de0d090dbe2bacedfe92b8f28caf2ef38f93ce277cec0bd4706d57",
+      "bytes": 1302,
+      "stored_sha256": "f3305bded0de0d090dbe2bacedfe92b8f28caf2ef38f93ce277cec0bd4706d57",
+      "stored_bytes": 1302
+    },
+    {
+      "target": "sesiones/trondheim_30dias/LEEME.txt",
+      "stored": "sesiones/trondheim_30dias/LEEME.txt",
+      "compression": "none",
+      "sha256": "c392b9e10635b7b7b17850b57fac197580bdc398a87a8647ec21c1d33f69737d",
+      "bytes": 1522,
+      "stored_sha256": "c392b9e10635b7b7b17850b57fac197580bdc398a87a8647ec21c1d33f69737d",
+      "stored_bytes": 1522
+    },
+    {
+      "target": "sesiones/trondheim_30dias/calendario.json",
+      "stored": "sesiones/trondheim_30dias/calendario.json",
+      "compression": "none",
+      "sha256": "550ed0087d17ae56f8a7e7db17d7789b5848b203aef908c62a8f86ae1a639862",
+      "bytes": 5139,
+      "stored_sha256": "550ed0087d17ae56f8a7e7db17d7789b5848b203aef908c62a8f86ae1a639862",
+      "stored_bytes": 5139
+    },
+    {
+      "target": "fuente_activa.json",
+      "stored": "fuente_activa.json",
+      "compression": "none",
+      "sha256": "4ae10219174f775319a8cb37793de05f53594cb28bedaa47a621f4122f08cffd",
+      "bytes": 767,
+      "stored_sha256": "4ae10219174f775319a8cb37793de05f53594cb28bedaa47a621f4122f08cffd",
+      "stored_bytes": 767
+    }
+  ],
+  "source_period": {
+    "start": "2019-01-01T05:00:00+00:00",
+    "end": "2020-01-01T04:59:50+00:00",
+    "rows": 3153600,
+    "interval_s": 10
+  },
+  "synthetic_period": {
+    "start": "2021-01-01T05:00:00+00:00",
+    "end": "2022-01-01T04:59:50+00:00",
+    "rows": 3153600
+  },
+  "calendar_period": {
+    "start": "2021-11-01T04:00:00+00:00",
+    "stop_exclusive": "2021-12-01T04:00:00+00:00",
+    "connections": 205
+  },
+  "configuration_sha256": {
+    "usuarios.csv": "32c8fe4aaedb357b833ef5147e7bf052c800936b2b222c366e209603ac284f66",
+    "infraestructura.json": "2424cf48d9dad6506e9ac7127a57aecc171358cec46b13e461c127deea19b46c",
+    "simulacion.json": "7dad6e50fcaab5ce3a78f50652eab9c9eead7a27d0c886f91001ae5ad8034d0b"
+  },
+  "calendar_generation_users_sha256": "32c8fe4aaedb357b833ef5147e7bf052c800936b2b222c366e209603ac284f66"
+}

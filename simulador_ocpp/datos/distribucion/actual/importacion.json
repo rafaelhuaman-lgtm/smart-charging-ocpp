@@ -1,0 +1,43 @@
+{
+  "path": "carga_base_10s.csv",
+  "sha256": "dc96da7888900686ceaf0a6d59ff724324218debf2f4ac61970e79b09dfa9b4f",
+  "options": {
+    "header_row": 1,
+    "timezone": "America/New_York",
+    "decimal": "."
+  },
+  "parameters": {
+    "seed": 42,
+    "simulation_start": "2021-01-01T05:00:00+00:00",
+    "scale": 1.05,
+    "relative_std": 0.08,
+    "correlation_s": 600,
+    "relative_bound": 0.25,
+    "delay_s": 120,
+    "daily_event_probability": 0.3,
+    "event_min_kw": 2,
+    "event_max_kw": 8,
+    "event_min_duration_s": 300,
+    "event_max_duration_s": 1200,
+    "event_ramp_s": 30
+  },
+  "importer_version": 1,
+  "detected": {
+    "interval_s": 10,
+    "timezone": "America/New_York",
+    "rows": 3153600,
+    "source_rows": 3153600,
+    "missing": 2692,
+    "time_column": "timestamp_utc",
+    "power_columns": [
+      "p_installation_kw"
+    ],
+    "units": [
+      "kw"
+    ],
+    "aggregation": "single",
+    "first_timestamp": 1546318800,
+    "last_timestamp": 1577854790
+  },
+  "portable_note": "Metadatos de procedencia. La fuente activa portable utiliza los derivados congelados, no reimporta este nombre."
+}

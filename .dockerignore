@@ -7,6 +7,7 @@
 **/*.local.csv
 **/*.local.yml
 **/*.local.yaml
+**/*.local
 docker-compose.override.yml
 target
 .idea

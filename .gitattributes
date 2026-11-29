@@ -1,3 +1,5 @@
 # Linux entrypoints must keep Unix line endings when cloned on the Raspberry.
 /mvnw text eol=lf
 *.sh text eol=lf
+# Preserve byte hashes of the portable dataset on Windows and Linux alike.
+/simulador_ocpp/datos/distribucion/** -text whitespace=cr-at-eol
