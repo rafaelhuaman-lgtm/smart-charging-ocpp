@@ -27,6 +27,15 @@ import ocpp.cp._2015._10.ChargingProfileStatus;
 import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 
+/**
+ * Extensión incorporada para el proyecto de titulación
+ * «Sistema de gestión inteligente de estaciones de carga
+ * basado en el protocolo OCPP para vehículos eléctricos».
+ *
+ * Expone una interfaz REST para recibir los límites calculados
+ * por el controlador Python y delegar su procesamiento en
+ * SmartChargingService.
+ */
 @RestController
 @RequestMapping(value = "/api/v1/smart-charging", produces = "application/json")
 @RequiredArgsConstructor
