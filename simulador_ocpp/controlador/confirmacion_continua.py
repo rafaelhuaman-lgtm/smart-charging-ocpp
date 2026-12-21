@@ -2,7 +2,7 @@
 import math
 import time
 from backend_control import BackendSteVe
-from aislamiento_control import ConnectorFault
+from aislamiento_control import ConnectorFault, MissingPower
 from datos_control import epoch, iso
 from topologia import validate_targets
 
@@ -108,8 +108,17 @@ class BackendSteVeContinuo(BackendSteVe):
         except Exception as exc:
             self.pending.pop(box, None)
             self.verified.pop(box, None)
-            self.permissions.pop(box, None)
+            # Una renovacion identica sin respuesta no cambia el permiso previo.
+            retry_link = (equivalent and target > 0 and isinstance(exc, TimeoutError)
+                          and box.startswith('ESP32_TEST_') and box not in self.isolation.faults)
             self.isolation.fail(box, exc)
+            if retry_link:
+                self.isolation.faults[box].update(link_tx=identity, transaction=identity,
+                    tag=tx['id_tag'], return_at=time.time(), grace_s=self.age,
+                    renewal=True, previous_kw=previous['kw'])
+                self.journal(dict(event='renovacion_incierta',box=box,tx=identity,kw=target))
+            else:
+                self.permissions.pop(box, None)
             self.journal(dict(op, event='error_orden', error=str(exc)))
             raise ConnectorFault(str(exc)) from exc
         self.permissions[box] = dict(tx=identity, kw=target, sent=sent, sent_mono=sent_mono,
@@ -158,7 +167,96 @@ class BackendSteVeContinuo(BackendSteVe):
             operations.append(op)
         return before, operations, {}
 
+    def link_status(self):
+        # Solo lectura. Nunca usar el formulario para enviar una consigna.
+        from steve_adapter import SteveAdapter
+        if getattr(self, '_web', None) is None:
+            self._web = SteveAdapter(timeout=3)
+        return self._web.connected_stations()
+
+    def read_link(self, box, tx):
+        ident = str(tx['transaction_pk'])
+        state = self.isolation.faults.get(box)
+        # Si el cero se acepto, sigue siendo obligatoria su confirmacion.
+        same = state and not state['zero_accepted'] and state.get('link_tx') == ident
+        if state and not same:
+            state.pop('link_tx', None)
+            return self.read({box: tx})[box]
+        if self.online is not None and tx['charge_box_id'] not in self.online:
+            if not same:
+                self.isolation.fail(box, 'WebSocket desconectado')
+                state = self.isolation.faults[box]
+                state.update(link_tx=ident, tag=tx['id_tag'], transaction=ident)
+                self.journal(dict(event='esperando_enlace',box=box,tx=ident))
+            state.pop('return_at', None)
+            return None
+        if not same:
+            try:
+                return self.read({box: tx})[box]
+            except RuntimeError as exc:
+                # SteVe puede conservar un socket obsoleto hasta su timeout.
+                if (self.online is None or self.isolation.seen_tx.get(box) != ident
+                        or not str(exc).startswith('Medicion EVSE vencida:')):
+                    raise
+                self.isolation.fail(box, exc)
+                self.isolation.faults[box].update(link_tx=ident, tag=tx['id_tag'],
+                    transaction=ident, return_at=time.time(), grace_s=10)
+                self.journal(dict(event='esperando_telemetria',box=box,tx=ident))
+                return None
+        if self.online is None or state['tag'] != tx['id_tag']:
+            state.pop('link_tx')
+            raise ValueError('No se pudo validar retorno de la misma sesion')
+        at = state.setdefault('return_at', time.time())
+        try:
+            row = self.read({box: tx})[box]
+            if epoch(row['timestamp_utc']) < at:
+                raise MissingPower('Esperando medicion posterior al retorno')
+            if state.get('zero_sent') is not None:
+                # 120: un cero sin respuesta por telemetria vencida quedo
+                # programado. No cancelarlo por el solo retorno del socket.
+                if epoch(row['timestamp_utc']) <= state['zero_sent']:
+                    raise MissingPower('Esperando muestra posterior al intento')
+                if not self.permission_valid(box,epoch(row['timestamp_utc'])):
+                    raise ValueError('Permiso anterior desconocido o vencido')
+            old = self.permissions.get(box)
+            ceiling = self.configs[box]['potencia_max_kw']
+            if old and old['tx'] == ident:
+                ceiling = min(ceiling, old['kw'])
+            if row['power_kw'] > ceiling + .002:
+                raise ValueError('Exceso de potencia al recuperar el enlace')
+        except Exception as exc:
+            missing = isinstance(exc, MissingPower) or str(exc).startswith('Medicion EVSE vencida:')
+            if missing:
+                if time.time()-at < state.get('grace_s', self.age):
+                    return None
+                # Se conserva la identidad durante los reintentos sin respuesta.
+                # No perder la reserva ni convertir las faltas de datos en ceros.
+                raise
+            state.pop('link_tx', None)
+            raise
+        if state.get('zero_sent') is not None:
+            self.journal(dict(event='reintento_cero_cancelado',box=box,tx=ident,
+                              sample=row['timestamp_utc'],power_kw=row['power_kw'],
+                              previous_kw=old['kw']))
+        # Transferir la reserva al techo potencial hasta verificar el nuevo perfil.
+        self.limit_bounds[box] = (ident, self.configs[box]['potencia_max_kw'])
+        self.permissions.pop(box, None)
+        self.verified.pop(box, None)
+        del self.isolation.faults[box]
+        self.reconnected.add(box)
+        self.journal(dict(event='retorno_misma_transaccion',box=box,tx=ident,
+                          power_kw=row['power_kw'],meter_kwh=row['meter_kwh']))
+        return row
+
     def snapshot(self):
+        self.online = None
+        self.reconnected = set()
+        if self.configs and all(k.startswith('ESP32_TEST_') for k in self.configs):
+            try:
+                self.online = self.link_status()
+            except Exception as exc:
+                self._web = None
+                self.journal(dict(event='estado_enlace_desconocido',error=type(exc).__name__))
         for box in list(self.verified):
             if box not in self.cached or not self.permission_valid(box):
                 self.verified.pop(box, None)

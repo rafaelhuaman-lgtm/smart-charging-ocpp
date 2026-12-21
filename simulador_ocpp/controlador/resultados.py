@@ -6,9 +6,9 @@ import uuid
 from pathlib import Path
 from datos_control import append_json, digest, epoch, iso
 from consumo_medido import ConsumoMedido
-from registro_instalacion import installation_point
+from registro_instalacion import installation_point, InstallationEstimate
 
-SCALARS = ('budget_kw', 'base_kw', 'reference_base_kw', 'reserve_kw', 'measured_total_kw',
+SCALARS = ('display_estimate_kw', 'budget_kw', 'base_kw', 'reference_base_kw', 'reserve_kw', 'measured_total_kw',
            'estimated_total_before_command_kw', 'capacity_kw', 'deviation_kw',
            'recent_rise_kw', 'excess_kw', 'headroom_kw', 'assigned_total_kw',
            'measured_ev_total_kw', 'unused_assigned_kw', 'unallocated_budget_kw',
@@ -29,6 +29,7 @@ class RunResults:
         self.buckets = {}
         self.count = 0
         self.last = None
+        self.display_estimator = InstallationEstimate()
         self.final_readings = set()
         self.closure_points = []
         self.consumption = ConsumoMedido(self.folder)
@@ -38,6 +39,7 @@ class RunResults:
     def add(self, state):
         if self.planned is not None and self.count >= self.planned:
             raise ValueError('Se excedio la duracion declarada')
+        state = self.display_estimator.annotate(state)
         append_json(self.folder / 'ciclos.ndjson', state)
         self.consumption.add(state)
         if state.get('source_timestamp_utc'):

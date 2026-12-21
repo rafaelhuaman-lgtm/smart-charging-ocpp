@@ -11,7 +11,8 @@ from aislamiento_control import MissingPower, ConnectorFault, Isolation, Control
 class BackendSteVe:
     kind = 'steve'
 
-    def __init__(self, configs, journal, age_s=15, confirmation_s=12, isolation_policy=None):
+    def __init__(self, configs, journal, age_s=20, confirmation_s=12, isolation_policy=None):
+        self.progress = None
         self.configs = {x['id']: x for x in configs}
         self.journal = journal
         self.age = age_s
@@ -53,10 +54,12 @@ class BackendSteVe:
             raise RuntimeError('Hay mas de una sesion activa en el mismo conector')
         tx.sort(key=lambda x: (x['start_timestamp'], int(x['transaction_pk'])))
         current = {connector_key(x['charge_box_id'], int(x.get('evse_id', 1))): x for x in tx}
-        for box in self.cached.keys() - current.keys():
-            self.missing_sessions[box] = self.cached[box]
+        for box, old in self.cached.items():
+            if box not in current or current[box]['transaction_pk'] != old['transaction_pk']:
+                self.missing_sessions[box] = old
         for box, previous in list(self.missing_sessions.items()):
-            if box in current:
+            if box in current and current[box]['transaction_pk'] == previous['transaction_pk']:
+                self.missing_sessions.pop(box)
                 continue
             try:
                 details = adapter.transaction_details(previous['transaction_pk'])
@@ -74,6 +77,8 @@ class BackendSteVe:
             except (KeyError, TypeError, ValueError, RuntimeError, OSError, AttributeError):
                 confirmed = False
             if confirmed:
+                if self.progress:
+                    self.progress.close(box,previous,ended)
                 self.journal(dict(event='sesion_finalizada_ocpp', box=box,
                     transaction_id=str(previous['transaction_pk']),
                     stop_timestamp=ended['stopTimestamp'], stop_value_wh=final))
@@ -86,7 +91,14 @@ class BackendSteVe:
             elif box not in self.isolation.faults:
                 self.isolation.fail(box, 'Sesion desaparecida sin StopTransaction de la estacion comprobado')
         self.cached = current
-        return self.isolation.snapshot(self)
+        rows = self.isolation.snapshot(self)
+        # Comparar todas las edades con el mismo reloj aunque una lectura se demore.
+        at = time.time()
+        for box, row in rows.items():
+            row['session_age_s'] = max(0, at - epoch(current[box]['start_timestamp']))
+            if 'fifo_start' in row:
+                row['fifo_age_s'] = max(0, at - epoch(row['fifo_start']))
+        return rows
 
     def held_power(self):
         return self.isolation.held_power()
@@ -150,6 +162,12 @@ class BackendSteVe:
                            'session_energy_kwh': session_energy, 'session_age_s': max(0, session_age),
                            'soc_percent': soc_value, 'start_timestamp': tx['start_timestamp'],
                            'origin': 'MeterValues de EVSE; en este laboratorio los equipos son simulados'}
+            if self.progress:
+                carry = self.progress.open(box, tx, adapter) / 1000
+                ledger = self.progress.state[box]
+                result[box]['fifo_start'] = ledger.get('fifo_start',tx['start_timestamp'])
+                result[box]['carried_energy_kwh'] = carry
+                result[box]['request_energy_kwh'] = None if session_energy is None else carry + session_energy
             if hasattr(self, 'observe_readings'):
                 self.observe_readings(box, tx, rows)
         return result

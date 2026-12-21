@@ -18,6 +18,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 --%>
+<%@ taglib uri="jakarta.tags.fmt" prefix="fmt" %>
 <%@ include file="../00-header.jsp" %>
 <script type="text/javascript">
     $(document).ready(function() {
@@ -33,9 +34,9 @@
             <tr><td>Connector ID</td><td>${details.transaction.connectorId}</td></tr>
             <tr><td>OCPP ID Tag</td><td><a href="${ctxPath}/manager/ocppTags/details/${details.transaction.ocppTagPk}">${details.transaction.ocppIdTag}</a></td></tr>
             <tr><td>User ID</td><td><a href="${ctxPath}/manager/users/details/${details.transaction.userId}">${details.transaction.userId}</a></td></tr>
-            <tr><td>Start Date/Time</td><td>${details.transaction.startTimestamp}</td></tr>
+            <tr><td>Start Date/Time (Santiago)</td><td><fmt:formatDate value="${details.transaction.startTimestamp == null ? null : details.transaction.startTimestamp.toDate()}" pattern="yyyy-MM-dd HH:mm:ss XXX" timeZone="America/Santiago"/></td></tr>
             <tr><td>Start Value</td><td>${details.transaction.startValue}</td></tr>
-            <tr><td>Stop Date/Time</td><td>${details.transaction.stopTimestamp}</td></tr>
+            <tr><td>Stop Date/Time (Santiago)</td><td><fmt:formatDate value="${details.transaction.stopTimestamp == null ? null : details.transaction.stopTimestamp.toDate()}" pattern="yyyy-MM-dd HH:mm:ss XXX" timeZone="America/Santiago"/></td></tr>
             <tr><td>Stop Value</td><td>${details.transaction.stopValue}</td></tr>
             <tr><td>Stop Reason</td><td><encode:forHtml value="${details.transaction.stopReason}" /></td></tr>
             <tr><td>Stop Event Actor</td><td>${details.transaction.stopEventActor}</td></tr>
@@ -60,7 +61,7 @@
     <table class="res">
         <thead>
         <tr>
-            <th data-sort="date">Value Timestamp</th>
+            <th data-sort="date">Value Timestamp (Santiago)</th>
             <th data-sort="int">Value</th>
             <th>Reading Context</th>
             <th>Format</th>
@@ -73,7 +74,7 @@
         <tbody>
         <c:forEach items="${details.values}" var="v">
             <tr>
-                <td data-sort-value="${v.valueTimestamp.millis}">${v.valueTimestamp}</td>
+                <td data-sort-value="${v.valueTimestamp.millis}"><fmt:formatDate value="${v.valueTimestamp == null ? null : v.valueTimestamp.toDate()}" pattern="yyyy-MM-dd HH:mm:ss XXX" timeZone="America/Santiago"/></td>
                 <td><encode:forHtml value="${v.value}" /></td>
                 <td><encode:forHtml value="${v.readingContext}" /></td>
                 <td><encode:forHtml value="${v.format}" /></td>

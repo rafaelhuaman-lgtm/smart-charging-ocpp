@@ -18,6 +18,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 --%>
+<%@ taglib uri="jakarta.tags.fmt" prefix="fmt" %>
 <%@ include file="../00-header.jsp" %>
 <%@ include file="../00-op-bind-errors.jsp" %>
 <script type="text/javascript">
@@ -105,9 +106,9 @@ Transactions
                 <th data-sort="int">Connector ID</th>
                 <th data-sort="string">OCPP ID Tag</th>
                 <th data-sort="int">User ID</th>
-                <th data-sort="date">Start Date/Time</th>
+                <th data-sort="date">Start Date/Time (Santiago)</th>
                 <th data-sort="int">Start Value</th>
-                <th data-sort="date">Stop Date/Time</th>
+                <th data-sort="date">Stop Date/Time (Santiago)</th>
                 <th data-sort="int">Stop Value</th>
                 <th></th>
             </tr>
@@ -120,9 +121,9 @@ Transactions
                 <td>${ta.connectorId}</td>
                 <td><a href="${ctxPath}/manager/ocppTags/details/${ta.ocppTagPk}">${ta.ocppIdTag}</a></td>
                 <td><a href="${ctxPath}/manager/users/details/${ta.userId}">${ta.userId}</a></td>
-                <td data-sort-value="${ta.startTimestamp.millis}">${ta.startTimestampFormatted}</td>
+                <td data-sort-value="${ta.startTimestamp.millis}"><fmt:formatDate value="${ta.startTimestamp == null ? null : ta.startTimestamp.toDate()}" pattern="yyyy-MM-dd HH:mm:ss XXX" timeZone="America/Santiago"/></td>
                 <td>${ta.startValue}</td>
-                <td data-sort-value="${ta.stopTimestamp.millis}">${ta.stopTimestampFormatted}</td>
+                <td data-sort-value="${ta.stopTimestamp.millis}"><fmt:formatDate value="${ta.stopTimestamp == null ? null : ta.stopTimestamp.toDate()}" pattern="yyyy-MM-dd HH:mm:ss XXX" timeZone="America/Santiago"/></td>
                 <td>${ta.stopValue}</td>
                 <td>
                     <c:if test="${empty ta.stopValue}">

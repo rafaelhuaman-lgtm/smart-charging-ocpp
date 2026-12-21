@@ -63,7 +63,7 @@ public class SmartChargingService {
         var profile = new ChargingProfile()
             .withChargingProfileId(900000 + request.connectorId())
             .withTransactionId(request.transactionId())
-            .withStackLevel(50)
+            .withStackLevel(request.chargeBoxId().matches("ESP32_TEST_0[1-3]") ? 8 : 50)
             .withChargingProfilePurpose(ChargingProfilePurposeType.TX_PROFILE)
             .withChargingProfileKind(ChargingProfileKindType.RELATIVE)
             .withChargingSchedule(new ChargingSchedule()

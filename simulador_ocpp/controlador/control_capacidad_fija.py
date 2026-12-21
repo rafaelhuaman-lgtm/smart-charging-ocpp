@@ -67,7 +67,7 @@ def main():
             shutil.copyfile(source,dest)
             evidence[name]={'path':str(dest.relative_to(out)),'sha256':digest(dest)}
     journal = lambda e: append_json(out/'operaciones.ndjson', dict(wall_utc=iso(time.time()), **e))
-    backend = BackendSteVeContinuo(configs,journal,15,35) if args.backend == 'steve' else BackendDemo(configs,journal)
+    backend = BackendSteVeContinuo(configs,journal,20,35) if args.backend == 'steve' else BackendDemo(configs,journal)
     controller = Controlador(backend,None,args.capacity,'inteligente',supervision_policy=load_supervision_policy(),capacity_mode='fixed_ev')
     controller.interval_s = args.interval_s
     results = RunResults(out,args.samples)

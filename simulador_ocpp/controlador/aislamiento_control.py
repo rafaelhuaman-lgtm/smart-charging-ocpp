@@ -75,7 +75,12 @@ class Isolation:
         for box, tx in backend.cached.items():
             backend.check_guard()
             try:
-                row = backend.read({box: tx})[box]
+                if hasattr(type(backend), 'read_link'):
+                    row = backend.read_link(box, tx)
+                    if row is None:
+                        continue
+                else:
+                    row = backend.read({box: tx})[box]
             except ControlGuardError:
                 raise
             except Exception as exc:

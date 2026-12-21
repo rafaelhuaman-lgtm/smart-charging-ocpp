@@ -50,7 +50,7 @@ class Controlador:
         self.last_authorized_kw = 0.0
         self.continuity_allowed = False
         self.soft_recovery = False
-        self.demand = DemandTracker(demand_policy)
+        self.demand = DemandTracker(demand_policy, backend.progress if isinstance(backend,BackendSteVeContinuo) else None)
         self.policy = policy if policy is not None else (load_policy() if algorithm == "inteligente" else None)
         self.users = users if users is not None else (load_users() if algorithm == "inteligente" else None)
         self.previous_cycle_s = 0.0
@@ -287,6 +287,7 @@ class Controlador:
                 verified = {b: kw for b, (tx, kw) in self.backend.verified.items()
                             if b in before and str(before[b]['transaction_id']) == tx}
                 for b, row in before.items():
+                    row['link_return'] = b in getattr(self.backend,'reconnected',set())
                     row['permission_valid'] = self.backend.permission_valid(b, epoch(row['timestamp_utc']))
                     row['limit_evidence_ready'] = b in verified and row['permission_valid']
                 self.demand.confirmed(verified, before)
@@ -327,6 +328,9 @@ class Controlador:
                 decision_now = time.monotonic() if self.backend.kind == 'steve' else t
                 targets, send_targets, reasons = self.dispatch.select(
                     targets, before, effective_configs, budget, decision_now)
+                for b in getattr(self.backend, 'reconnected', set()).intersection(targets):
+                    send_targets[b] = targets[b]
+                    reasons[b] = 'retorno_misma_transaccion'
                 state['dispatch_reasons'] = reasons
                 state['sent_targets_kw'] = dict(send_targets)
                 state['dispatch_skipped'] = not bool(send_targets)
@@ -471,7 +475,8 @@ class Controlador:
                     state.update(status='ESPERANDO_PRIMERA_MEDICION',
                         reason='Sesion nueva sin primera potencia; se conserva el maximo del punto hasta disponer de telemetria.')
         except ConnectorFault as exc:
-            if self.dispatch is not None:
+            renewal = any(f.get('renewal') and f.get('link_tx') for f in self.backend.isolation.faults.values())
+            if self.dispatch is not None and not renewal:
                 self.dispatch.invalidate()
             # La reduccion no confirmada nunca financia aumentos. El siguiente
             # ciclo excluye ese conector y descuenta su techo nominal completo.
@@ -482,7 +487,8 @@ class Controlador:
                 excess_kw=None, headroom_kw=None, zero_confirmed=False)
             state['requested_targets_kw'] = targets
             state['potential_limits_kw'] = {b: value[1] for b, value in self.backend.limit_bounds.items()}
-            self.demand.reset()
+            if not renewal:
+                self.demand.reset()
         except Exception as exc:
             if self.dispatch is not None:
                 self.dispatch.invalidate()
@@ -580,7 +586,7 @@ def main():
     parser.add_argument('--uncertainty-kw', type=float, default=.5)
     parser.add_argument('--recovery-samples', type=int, default=3)
     parser.add_argument('--confirmation-s', type=float, default=35, help='Plazo para cuatro mediciones consecutivas por orden en SteVe')
-    parser.add_argument('--telemetry-age-s', type=float, default=15)
+    parser.add_argument('--telemetry-age-s', type=float, default=20)
     parser.add_argument('--base-age-s', type=float, default=15, help='Edad maxima de la base usada por una decision en SteVe')
     parser.add_argument('--receiver-wait-s', type=float, default=10, help='Espera de nueva muestra; al vencer se evalua continuidad, no se fabrica una medicion')
     parser.add_argument('--max-cycle-s', type=float, default=20, help='Umbral de ciclo lento: advertir, reevaluar y posponer aumentos; legado conserva suspension por plazo')
@@ -670,6 +676,10 @@ def main():
     def journal(data):
         append_json(out / 'operaciones.ndjson', {'wall_utc': datetime.now(timezone.utc).isoformat(), **data})
     backend = BackendDemo(configs, journal) if args.backend == 'demo' else BackendSteVeContinuo(configs, journal, args.telemetry_age_s, args.confirmation_s, isolation_policy)
+    if args.backend=='steve' and all(k.startswith('ESP32_TEST_') for k in backend.configs):
+        from progreso_corte import Progreso
+        (ROOT/'registros').mkdir(exist_ok=True)
+        backend.progress=Progreso(ROOT/'registros/progreso-esp32.json',journal)
     manager = Controlador(backend, reserve, args.capacity, args.algorithm, args.recovery_samples, policy, users, demand_policy, continuity_policy, supervision_policy)
     results = RunResults(out, args.samples, args.view_bins)
     if manager.analysis is not None:

@@ -26,7 +26,8 @@ def load_demand_policy(path=None):
 
 
 class DemandTracker:
-    def __init__(self, policy=None):
+    def __init__(self, policy=None, progress=None):
+        self.progress = progress
         self.policy = load_demand_policy() if policy is None else policy
         self.sessions = {}
 
@@ -35,7 +36,7 @@ class DemandTracker:
 
     def observe(self, configs, measured):
         self.sessions = {b: s for b, s in self.sessions.items() if b in measured}
-        caps, detail = {}, {}
+        caps, detail, checkpoints = {}, {}, {}
         q = self.policy
         for box, row in sorted(measured.items(), key=lambda item:self.sessions.get(item[0],{}).get('last_probe',-1)):
             now = epoch(row['timestamp_utc'])  # reloj de telemetria; no el año del CSV en SteVe
@@ -46,10 +47,28 @@ class DemandTracker:
                 raise ValueError('Potencia o limites invalidos: ' + box)
             key = str(row['transaction_id'])
             s = self.sessions.get(box)
-            if s is None or s['transaction'] != key:
+            tag = row.get('id_tag')
+            restored = False
+            if (s is None or s['transaction'] != key or s.get('tag') != tag or
+                    (self.progress is not None and s['last_sample'] is not None and
+                     (row.get('link_return') or now-s['last_sample'] > q['max_gap_s']))):
                 s = dict(transaction=key, cap=nominal, created=now, last_sample=None,
                          target=None, changed=now, last_probe=now, lows=deque(maxlen=q['samples']),
                          reason='sin_evidencia_suficiente', learned_cap=nominal, probe=None, failures=0)
+                s['tag'] = tag
+                if self.progress is not None:
+                    saved = self.progress.learning(box,key,tag)
+                    if saved and saved['nominal_kw']==nominal and saved['minimum_kw']==minimum:
+                        cap = saved['learned_kw']
+                        failures = saved['failures']
+                        left = saved['remaining_s']
+                        if not (type(failures) is int and failures>=0 and math.isfinite(left) and left>=0
+                                and (cap==0 or minimum<=cap<=nominal)):
+                            raise ValueError('Estado de sondeo invalido')
+                        wait = q['probe_interval_s']*min(4,2**min(failures,2))
+                        s.update(learned_cap=cap, cap=cap, failures=failures,
+                                 last_probe=now-wait+min(left,wait),reason='aceptacion_recuperada')
+                        restored = True
                 self.sessions[box] = s
             fresh = s['last_sample'] is None or now > s['last_sample']
             if fresh:
@@ -115,7 +134,7 @@ class DemandTracker:
                         s['lows'].clear()
                         s['reason'] = 'sondeo_sin_evidencia_revertido'
                 wait = q['probe_interval_s'] * min(4,2**min(s['failures'],2))
-                if (s['probe'] is None and s['cap'] < nominal and now-s['last_probe'] >= wait
+                if (not restored and s['probe'] is None and s['cap'] < nominal and now-s['last_probe'] >= wait
                         and row.get('permission_valid', True)
                         and not any(x['probe'] is not None for x in self.sessions.values())):
                     proposed = min(nominal,max(minimum,s['learned_cap']+q['probe_step_kw']))
@@ -134,7 +153,13 @@ class DemandTracker:
                 'sin_permiso_positivo' if not s['target'] else
                 'estabilizando' if now-s['changed'] < q['settle_s'] else
                 'observando_diferencia' if s['lows'] else 'sin_diferencia_persistente')
-            detail[box] = dict(transaction_id=key, evse_max_kw=nominal, estimated_acceptance_cap_kw=s['cap'],
+            interval = q['probe_interval_s']*min(4,2**min(s['failures'],2))
+            remaining = max(0.,interval-(s['last_sample']-s['last_probe']))
+            if self.progress is not None:
+                # Una prueba en curso nunca cambia el limite confirmado por si sola.
+                checkpoints[box]=(key,tag,dict(learned_kw=s['learned_cap'],remaining_s=remaining,
+                    failures=s['failures'],nominal_kw=nominal,minimum_kw=minimum))
+            detail[box] = dict(acceptance_restored=restored,probe_remaining_s=remaining,transaction_id=key, evse_max_kw=nominal, estimated_acceptance_cap_kw=s['cap'],
                                increase_hold_active=hold_limit is not None,
                                increase_hold_limit_kw=hold_limit,
                                increase_hold_remaining_s=hold_remaining,
@@ -148,6 +173,8 @@ class DemandTracker:
                                source='estimacion_por_telemetria_no_maximo_BMS',
                                probe_target_kw=s['probe']['target'] if s['probe'] else None,
                 last_observed_peak_kw=s.get('last_observed_peak_kw'), minimum_permission_kw=minimum, occupied=True, battery_full_confirmed=False)
+        if self.progress is not None and checkpoints:
+            self.progress.checkpoint_learning(checkpoints)
         return caps, detail
 
     def increase_hold(self, s, row, now, power):

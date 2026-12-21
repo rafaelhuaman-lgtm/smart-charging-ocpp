@@ -92,7 +92,7 @@ def allocate_intelligent(configs, measured, budget, policy, users):
             raise ValueError('Rango no representable a 0.1 W: ' + box)
         if row.get('session_energy_kwh') is None or row.get('session_age_s') is None:
             raise ValueError('Reparto inteligente requiere energia y antiguedad de sesion: ' + box)
-        energy = number(row['session_energy_kwh'], 'energia ' + box)
+        energy = number(row.get('request_energy_kwh',row['session_energy_kwh']), 'energia ' + box)
         age = number(row['session_age_s'], 'antiguedad ' + box)
         tag = row.get('id_tag')
         if tag not in users:
@@ -113,7 +113,7 @@ def allocate_intelligent(configs, measured, budget, policy, users):
         }
         weighted = {k: (v * weights[k] if v is not None else 0) for k, v in components.items()}
         details[box] = {'id_tag': tag, 'user_name': user['name'], 'user_priority': user['priority'],
-                        'session_energy_kwh': energy, 'session_age_s': age,
+                        'session_energy_kwh': row['session_energy_kwh'], 'request_energy_kwh': energy, 'session_age_s': age,
                         'soc_used_percent': soc, 'soc_source': 'fresh_measurement' if soc is not None else 'unavailable',
                         'priority_mode': mode, 'effective_weights': dict(weights),
                         'charge_type': cfg.get('tipo_carga'), 'minimum_kw': minima[box]/10000,
@@ -130,8 +130,11 @@ def allocate_intelligent(configs, measured, budget, policy, users):
                             need_pending=bool(required and energy < required))
     priority_need = policy.get('required_energy_first', False)
     # Admitir minimos por llegada, independientemente de energia o peso.
-    arrival = sorted(details, key=lambda b: (-details[b]['session_age_s'], b))
     fifo = priority_need and policy.get('required_energy_order', 'weighted') == 'fifo'
+    for b, detail in details.items():
+        detail['fifo_age_s'] = number(measured[b].get('fifo_age_s',detail['session_age_s']), 'turno '+b)
+    rank_age = 'fifo_age_s' if fifo else 'session_age_s'
+    arrival = sorted(details, key=lambda b: (-details[b][rank_age], b))
     out = {b: 0 for b in details}
     for rank, b in enumerate(arrival, 1):
         g = mapping[b]
