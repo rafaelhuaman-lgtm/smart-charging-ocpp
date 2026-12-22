@@ -88,8 +88,10 @@ class BackendSteVe:
                 self.limit_bounds.pop(box, None)
                 for name in ('pending', 'verified', 'permissions'):
                     getattr(self, name, {}).pop(box, None)
-            elif box not in self.isolation.faults:
+            elif (box not in self.isolation.faults or
+                  self.isolation.faults[box].get('link_tx') == str(previous['transaction_pk'])):
                 self.isolation.fail(box, 'Sesion desaparecida sin StopTransaction de la estacion comprobado')
+                self.isolation.faults[box].pop('link_tx', None)
         self.cached = current
         rows = self.isolation.snapshot(self)
         # Comparar todas las edades con el mismo reloj aunque una lectura se demore.

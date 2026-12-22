@@ -29,7 +29,7 @@ class Enlace(unittest.TestCase):
         self.b.link_status.return_value=set()
         self.now.return_value=1025
         self.assertFalse(self.b.snapshot())
-        self.assertEqual(self.b.held_power(),7.4)
+        self.assertEqual(self.b.held_power(),2)
         self.b.link_status.return_value={self.box}
         self.assertFalse(self.b.snapshot())
         self.api.set_limit.assert_not_called()
@@ -83,7 +83,7 @@ class Enlace(unittest.TestCase):
         self.api.set_limit.side_effect=None
         self.now.return_value=1007
         self.assertFalse(self.b.snapshot())
-        self.assertEqual(self.b.held_power(),7.4)
+        self.assertEqual(self.b.held_power(),2)
         self.now.return_value=1017
         self.rows(1016,23019)
         before=self.b.snapshot()

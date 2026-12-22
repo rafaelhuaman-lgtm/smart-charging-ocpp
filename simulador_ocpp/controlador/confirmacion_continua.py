@@ -26,6 +26,21 @@ class BackendSteVeContinuo(BackendSteVe):
         return (not watchdog or time.monotonic()-permit['sent_mono'] < watchdog) and (
             sample_epoch is None or sample_epoch >= permit['valid_from'])
 
+    def isolate_link(self, box, error):
+        """El banco ESP32 conserva el perfil al perder solo el enlace."""
+        permit = self.permissions.get(box)
+        cfg = self.configs[box]
+        pending = self.pending.get(box)
+        if (not box.startswith('ESP32_TEST_') or not permit
+                or not self.permission_valid(box)
+                or not 0 <= permit['kw'] <= cfg['potencia_max_kw']
+                or (pending and pending['reduction'])):
+            self.isolation.fail(box, error)
+            return
+        watchdog = cfg.get('watchdog_s', 0)
+        expires = permit['sent_mono'] + watchdog if watchdog else None
+        self.isolation.fail(box, error, accepted_kw=permit['kw'], expires=expires)
+
     def renew_due(self, desired, before, exclude=()):
         """Renovar el permiso existente no concede el aumento que esta esperando."""
         sent = {}
@@ -106,19 +121,20 @@ class BackendSteVeContinuo(BackendSteVe):
         try:
             reply = self.send_limit(self.connect(), tx, target)
         except Exception as exc:
-            self.pending.pop(box, None)
             self.verified.pop(box, None)
             # Una renovacion identica sin respuesta no cambia el permiso previo.
             retry_link = (equivalent and target > 0 and isinstance(exc, TimeoutError)
                           and box.startswith('ESP32_TEST_') and box not in self.isolation.faults)
-            self.isolation.fail(box, exc)
             if retry_link:
+                self.isolate_link(box, exc)
                 self.isolation.faults[box].update(link_tx=identity, transaction=identity,
                     tag=tx['id_tag'], return_at=time.time(), grace_s=self.age,
                     renewal=True, previous_kw=previous['kw'])
                 self.journal(dict(event='renovacion_incierta',box=box,tx=identity,kw=target))
             else:
+                self.isolation.fail(box, exc)
                 self.permissions.pop(box, None)
+            self.pending.pop(box, None)
             self.journal(dict(op, event='error_orden', error=str(exc)))
             raise ConnectorFault(str(exc)) from exc
         self.permissions[box] = dict(tx=identity, kw=target, sent=sent, sent_mono=sent_mono,
@@ -184,7 +200,7 @@ class BackendSteVeContinuo(BackendSteVe):
             return self.read({box: tx})[box]
         if self.online is not None and tx['charge_box_id'] not in self.online:
             if not same:
-                self.isolation.fail(box, 'WebSocket desconectado')
+                self.isolate_link(box, 'WebSocket desconectado')
                 state = self.isolation.faults[box]
                 state.update(link_tx=ident, tag=tx['id_tag'], transaction=ident)
                 self.journal(dict(event='esperando_enlace',box=box,tx=ident))

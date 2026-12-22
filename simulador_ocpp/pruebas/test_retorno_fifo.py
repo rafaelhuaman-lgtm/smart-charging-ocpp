@@ -76,6 +76,51 @@ class Retorno(unittest.TestCase):
         self.backend.permissions.clear()
         self.sample(575)
         self.assertFalse(self.backend.snapshot())
+    def test_retencion_enlace(self):
+        self.backend.issue(self.a,6.7,'renew_permission')
+        self.online.return_value=set()
+        self.assertFalse(self.backend.snapshot())
+        self.assertEqual(self.backend.held_power(),6.7)
+        event=next(e for e in self.events if e['event']=='conector_aislado')
+        self.assertEqual(event['held_kw'],6.7)
+        self.assertEqual(self.backend.isolated_configs(self.cfg)[self.a]['equipment_max_kw'],7-6.7)
+
+    def test_reduccion_sin_comprobar(self):
+        self.backend.issue(self.a,4,'reduce_permission')
+        self.online.return_value=set()
+        self.backend.snapshot()
+        self.assertEqual(self.backend.held_power(),7)
+
+    def test_caducidad_aislado(self):
+        self.backend.configs[self.a]['watchdog_s']=35
+        self.online.return_value=set()
+        with patch('time.monotonic',return_value=20) as clock:
+            self.backend.snapshot()
+            self.assertEqual(self.backend.held_power(),6.7)
+            clock.return_value=36
+            self.assertEqual(self.backend.held_power(),7)
+
+    def test_sin_permiso_aislado(self):
+        self.backend.permissions.clear()
+        self.online.return_value=set()
+        self.backend.snapshot()
+        self.assertEqual(self.backend.held_power(),7)
+
+    def test_cambio_transaccion_aislado(self):
+        self.backend.permissions[self.a]['tx']='118'
+        self.online.return_value=set()
+        self.backend.snapshot()
+        self.assertEqual(self.backend.held_power(),7)
+
+    def test_desaparicion_sin_cierre(self):
+        self.online.return_value=set()
+        self.backend.snapshot()
+        self.assertEqual(self.backend.held_power(),6.7)
+        self.api.transactions.return_value=[]
+        self.api.transaction_details.return_value={}
+        self.backend.snapshot()
+        self.assertEqual(self.backend.held_power(),7)
+
     def test_offline_long(self):
         self.online.return_value=set()
         for t in (525,560,601):

@@ -38,21 +38,36 @@ class Isolation:
         self.waiting = {}
         self.seen_tx = {}
 
-    def fail(self, box, error):
+    def fail(self, box, error, *, accepted_kw=None, expires=None):
         self.waiting.pop(box, None)
         state = self.faults.setdefault(box, dict(since=time.monotonic(), next_retry=0,
             zero_sent=None, zero_accepted=False, good=0, last_stamp=None))
         state.update(error=str(error), good=0)
+        # Una avería distinta del corte de enlace invalida la retención reducida.
+        maximum = self.configs[box]['potencia_max_kw']
+        state['held_kw'] = maximum if accepted_kw is None else accepted_kw
+        state['held_until'] = expires
         self.journal(dict(event='conector_aislado', box=box, reason=str(error),
-            held_kw=self.configs[box]['potencia_max_kw']))
+            held_kw=self.retained_kw(box)))
+
+    def retained_kw(self, box):
+        maximum = self.configs[box]['potencia_max_kw']
+        state = self.faults.get(box)
+        if not state or box in self.waiting:
+            return maximum
+        deadline = state.get('held_until')
+        if deadline is not None and time.monotonic() >= deadline:
+            state.update(held_kw=maximum, held_until=None)
+            self.journal(dict(event='retencion_vencida', box=box, held_kw=maximum))
+        return state.get('held_kw', maximum)
 
     def held_power(self):
-        # No depender de que el ultimo perfil persista tras caducar/reiniciarse.
+        # Aplicar la misma retención al presupuesto global y al de la estación.
         mapping, limits = groups(self.configs)
         by_station = {}
         for box in self.faults.keys() | self.waiting.keys():
             station = mapping[box]
-            by_station[station] = by_station.get(station, 0) + self.configs[box]['potencia_max_kw']
+            by_station[station] = by_station.get(station, 0) + self.retained_kw(box)
         return sum(min(p, limits[s]['max_kw']) for s, p in by_station.items())
 
     def available_configs(self, configs):
@@ -61,7 +76,7 @@ class Isolation:
         for box, cfg in configs.items():
             station = mapping[box]
             failed = [b for b in self.faults.keys() | self.waiting.keys() if mapping[b] == station]
-            held = sum(self.configs[b]['potencia_max_kw'] for b in failed)
+            held = sum(self.retained_kw(b) for b in failed)
             remaining = max(0, limits[station]['max_kw'] - held)
             slots = max(0, limits[station]['slots'] - len(failed))
             result[box] = dict(cfg, equipment_max_kw=max(1e-9, remaining),
